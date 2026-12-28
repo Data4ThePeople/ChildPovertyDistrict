@@ -1,0 +1,11 @@
+{
+  "title": "The Mississippi Delta: high child poverty, every year",
+  "caption": "Child poverty rate, ages 5 to 17, yearly. Delta: the 13 school districts in the 10 core Delta counties with comparable figures for every year from 2005 to 2024.",
+  "source": "U.S. Census Bureau, SAIPE school district estimates",
+  "source_ids": [],
+  "alt": "Line chart of the child poverty rate, ages 5 to 17, 2005 to 2024. The 13 Mississippi Delta school districts together, in blue, range from 38.6% to 51.4% and are at 43.4% in 2024. Mississippi, in orange, is at 23.8% in 2024 and the United States, in gray, at 14.4%.",
+  "width": "column",
+  "data_through": "2024-12-31",
+  "cadence": "yearly",
+  "method_link": "https://github.com/Data4ThePeople/ChildPovertyDistrict/blob/main/DATASETS.md"
+}

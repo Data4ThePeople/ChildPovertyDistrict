@@ -1,0 +1,11 @@
+{
+  "title": "Same county, worlds apart",
+  "caption": "Child poverty rate, ages 5 to 17, 2024, in the highest- and lowest-poverty school district in each county. Districts with 1,000 or more children and 90% or more of them in the county. The 10 widest gaps, plus Montgomery County, OH.",
+  "source": "U.S. Census Bureau, SAIPE school district estimates",
+  "source_ids": [],
+  "alt": "Dot chart of the highest-poverty school district, in orange, and the lowest, in blue, in the 10 counties with the widest gap, 2024. Wayne County, MI: Hamtramck 52.3% and Grosse Ile 3.9%. Muskegon County, MI: Muskegon Heights 57.0% and Mona Shores 11.1%. Mahoning County, OH: Youngstown 50.0% and Canfield 5.4%. Below a dashed line, Montgomery County, OH, home to Dayton and the 12th-widest gap: Northridge 37.1% and Oakwood 2.2%.",
+  "width": "wide",
+  "data_through": "2024-12-31",
+  "cadence": null,
+  "method_link": "https://github.com/Data4ThePeople/ChildPovertyDistrict/blob/main/DATASETS.md"
+}

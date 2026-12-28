@@ -1,0 +1,11 @@
+{
+  "title": "Fewer children live in high-poverty districts",
+  "caption": "Share of U.S. children ages 5 to 17 who live in a school district where 30% or more of children are in poverty, yearly.",
+  "source": "U.S. Census Bureau, SAIPE school district estimates",
+  "source_ids": [],
+  "alt": "Line chart of the share of U.S. children ages 5 to 17 living in a school district where 30% or more of children are in poverty, 2005 to 2024. It was 8.2% in 2005, rose to 20.5% in 2012, and fell to 4.3% in 2024.",
+  "width": "column",
+  "data_through": "2024-12-31",
+  "cadence": "yearly",
+  "method_link": "https://github.com/Data4ThePeople/ChildPovertyDistrict/blob/main/DATASETS.md"
+}

@@ -54,5 +54,61 @@
     "height": 1080,
     "url": "https://images.prismic.io/data4thepeople/l8nAsu8VTLRzfwm2_six-takeaways-child-poverty-hero-1680x1080.png?auto=format,compress",
     "stamp": "301514:1790888719"
+  },
+  "images/v2/01-same-county-worlds-apart.png": {
+    "id": "0BerrGkiOtG9PgeE",
+    "width": 1600,
+    "height": 1800,
+    "url": "https://images.prismic.io/data4thepeople/0BerrGkiOtG9PgeE_01-same-county-worlds-apart.png?auto=format,compress",
+    "stamp": "444589:1798484763"
+  },
+  "images/v2/02-high-poverty-districts.png": {
+    "id": "EUYT2SWtp_1cQb14",
+    "width": 1600,
+    "height": 1000,
+    "url": "https://images.prismic.io/data4thepeople/EUYT2SWtp_1cQb14_02-high-poverty-districts.png?auto=format,compress",
+    "stamp": "78234:1798484763"
+  },
+  "images/v2/03-largest-districts.png": {
+    "id": "jiAwCPYaz3NWgf9Y",
+    "width": 1600,
+    "height": 1760,
+    "url": "https://images.prismic.io/data4thepeople/jiAwCPYaz3NWgf9Y_03-largest-districts.png?auto=format,compress",
+    "stamp": "305298:1798484763"
+  },
+  "images/v2/04-largest-increases.png": {
+    "id": "g77smNadXdgyVhWj",
+    "width": 1600,
+    "height": 1460,
+    "url": "https://images.prismic.io/data4thepeople/g77smNadXdgyVhWj_04-largest-increases.png?auto=format,compress",
+    "stamp": "269653:1798484763"
+  },
+  "images/v2/05a-delta-child-poverty.png": {
+    "id": "Rf8AN0bzq0ryRAQC",
+    "width": 1600,
+    "height": 1000,
+    "url": "https://images.prismic.io/data4thepeople/Rf8AN0bzq0ryRAQC_05a-delta-child-poverty.png?auto=format,compress",
+    "stamp": "96924:1798484763"
+  },
+  "images/v2/05b-delta-labor-force.png": {
+    "id": "6taPgqZcMX85uUzD",
+    "width": 1600,
+    "height": 1000,
+    "url": "https://images.prismic.io/data4thepeople/6taPgqZcMX85uUzD_05b-delta-labor-force.png?auto=format,compress",
+    "stamp": "105753:1798484763"
+  },
+  "images/v2/06-just-above-the-line.png": {
+    "id": "mHk7zyaQZU8bLRdm",
+    "width": 1600,
+    "height": 1150,
+    "url": "https://images.prismic.io/data4thepeople/mHk7zyaQZU8bLRdm_06-just-above-the-line.png?auto=format,compress",
+    "stamp": "113668:1798484763"
+  },
+  "images/v2/six-takeaways-child-poverty-hero-1680x1080.png": {
+    "id": "MkiF_0Q7Ncpm5Bzb",
+    "width": 1680,
+    "height": 1080,
+    "url": "https://images.prismic.io/data4thepeople/MkiF_0Q7Ncpm5Bzb_six-takeaways-child-poverty-hero-1680x1080.png?auto=format,compress",
+    "stamp": "153956:1798484763"
   }
 }

@@ -1,0 +1,11 @@
+{
+  "title": "The Delta’s workforce has been shrinking for decades",
+  "caption": "Change in civilian labor force since 1990, annual average, not seasonally adjusted. Delta: the 10 core Delta counties.",
+  "source": "U.S. Bureau of Labor Statistics, Local Area Unemployment Statistics",
+  "source_ids": [],
+  "alt": "Line chart of the change in civilian labor force since 1990, annual average, to 2025. The United States, in gray, grew 35.7%. Mississippi, in orange, grew 10.3%. The 10 core Delta counties, in blue, fell 38.8%, from 101,004 people in 1990 to 61,828 in 2025.",
+  "width": "column",
+  "data_through": "2025-12-31",
+  "cadence": "yearly",
+  "method_link": "https://github.com/Data4ThePeople/ChildPovertyDistrict/blob/main/DATASETS.md"
+}

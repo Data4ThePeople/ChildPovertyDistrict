@@ -1,0 +1,11 @@
+{
+  "title": "Where child poverty rose most",
+  "caption": "Change in pooled child poverty rate, 2005–2007 to 2022–2024, in percentage points. Districts with 5,000 or more children in both periods.",
+  "source": "U.S. Census Bureau, SAIPE school district estimates",
+  "source_ids": [],
+  "alt": "Bar chart of the 15 largest increases in pooled child poverty rate, 2005 to 2007 to 2022 to 2024, in percentage points, for districts with 5,000 or more children. Nine, in blue, are in Ohio, Michigan and the St. Louis area. Youngstown, OH rose 14.0 points, from 34.9% to 48.9%. Warren, OH rose 13.5, Riverview Gardens, MO 13.1, Eastpointe, MI 12.0, Euclid, OH 10.0, Canton, OH 9.9, Hazelwood, MO 8.9, Flint, MI 8.8 and Detroit, MI 8.4, from 37.6% to 46.0%.",
+  "width": "wide",
+  "data_through": "2024-12-31",
+  "cadence": null,
+  "method_link": "https://github.com/Data4ThePeople/ChildPovertyDistrict/blob/main/DATASETS.md"
+}

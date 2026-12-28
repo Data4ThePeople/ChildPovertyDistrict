@@ -1,0 +1,11 @@
+{
+  "title": "Just above the line",
+  "caption": "Percent of children under 18, by family resources compared with their poverty line, 2024.",
+  "source": "U.S. Census Bureau, Poverty in the United States: 2024 (P60-287), Table B-5",
+  "source_ids": [],
+  "alt": "Grouped bar chart of children under 18 by family resources compared with their poverty line, 2024. Under the official measure, in orange, 14.3% are below the line and 19.3% more are between the line and twice the line. Under the Supplemental Poverty Measure, in blue, 13.7% are below the line and 35.4% more are between the line and twice the line.",
+  "width": "wide",
+  "data_through": "2024-12-31",
+  "cadence": null,
+  "method_link": "https://github.com/Data4ThePeople/ChildPovertyDistrict/blob/main/DATASETS.md"
+}
