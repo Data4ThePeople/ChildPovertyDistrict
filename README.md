@@ -7,12 +7,16 @@ An interactive map of the share of school-age children (ages 5 to 17) in familie
 - Interactive map: https://data4thepeople.github.io/ChildPovertyDistrict/
 - Map and method post: https://www.data4thepeople.com/p/children-poverty-viz/
 - Follow-up post, six takeaways: https://www.data4thepeople.com/p/six-takeaways-child-poverty/
+- Native land chart: https://data4thepeople.github.io/ChildPovertyDistrict/native-land.html
+- Native land method post: https://www.data4thepeople.com/p/child-poverty-native-land/
+- Native land post: https://www.data4thepeople.com/p/accountability-is-patriotism-native-land/
 
 ## What's here
 
 - `scripts/`: the numbered build pipeline (`01` to `09`), plus helpers (`common.py`, `common_geo.py`, `albers.py`, `check_zips.py`) and the chart and image scripts for the posts (`12` to `14`).
 - `src/`: the map's source, `core.js` and `template.html`.
 - `dist/index.html`: the built map, one self-contained page. GitHub Pages serves this folder.
+- `dist/native-land.html`: a chart of child poverty in the 144 school districts on Native land and in all other districts, 2024. `scripts/16_native_land.py` builds it from `src/native_land/`, and `scripts/17_native_land_pictures.py` draws the pictures for its two posts.
 - `data/processed/`: the cleaned outputs, including every district's yearly series (`district_series.csv`, `saipe_all_years.csv`), the boundary crosswalk (`crosswalk.csv`), the map data (`map_data.json`) and the numbers behind the takeaway charts (`takeaways_*.csv`). Raw downloads go to `data/raw/`, which is not committed.
 - `posts/`: the text and images for the two posts.
 - `analysis/saipe-poverty-definition.md`: notes on the poverty measure SAIPE uses.
@@ -30,6 +34,7 @@ An interactive map of the share of school-age children (ages 5 to 17) in familie
 | U.S. Census Bureau | Cartographic boundary files, 2025 | Drawing the map |
 | U.S. Census Bureau | 2020 Census blocks (TIGER `tabblock20`) and 2020 redistricting data (residents under 18) | Weighting boundary overlaps |
 | U.S. Census Bureau | Current Population Survey, report P60-287, Table B-5 | National income-to-poverty figures for children, typed from the report |
+| National Center for Education Statistics | School District Geographic Relationship File, 2025 | Which districts have at least 75% of their land on Native land |
 | U.S. Bureau of Labor Statistics | Local Area Unemployment Statistics, county labor force | One takeaway chart (read from a separate Data 4 The People project) |
 
 The ACS 5-year 2020-2024 table B17024 is also fetched by `scripts/10_fetch_acs.py` and `scripts/11_build_acs.py`, but it is parked: the map does not use it. See `DATASETS.md`.
@@ -63,6 +68,12 @@ Post charts and images, after the steps above:
 ```sh
 python scripts/14_takeaways.py        # takeaway charts and their numbers (needs ../laus/data/laus_county_lf.parquet)
 python scripts/12_hero.py             # header image for the map post
+```
+
+Native land chart:
+
+```sh
+python scripts/16_native_land.py      # build dist/native-land.html; stops if a published number does not match
 ```
 
 Pushing a change to `dist/` on `main` republishes the map through `.github/workflows/pages.yml`.

@@ -416,3 +416,19 @@ for all children under 18 in 2024 is 33.6% (P60-287, Table B-5); different
 survey, ages, and period.
 
 **License.** Public domain.
+
+## Native land chart (`dist/native-land.html`)
+
+Built by `scripts/16_native_land.py`. Pictures for the two posts are drawn by `scripts/17_native_land_pictures.py`.
+
+- **Rates.** SAIPE 2024, children ages 5 to 17 in families in poverty, divided by all children ages 5 to 17. Districts with no
+  children ages 5 to 17 are left out.
+- **Puerto Rico.** It is one district (386,483 children, 192,971 in poverty). The Census Bureau lists it in `ussd24.xls` but not in
+  `ussd24.txt`, so the script adds that row. All other rows are the same in both files. With it, 14.6% of children outside the
+  Native-land districts are in poverty. Without it, 14.4%.
+- **Native land.** Federal reservations, off-reservation trust lands, Alaska Native village areas, state-recognized reservations and
+  Hawaiian Home Lands. Oklahoma Tribal Statistical Areas are not included. A district counts when at least 75% of its land is inside
+  these areas, from the NCES School District Geographic Relationship File, 2025. The 144 districts are listed in
+  `data/processed/native_land_districts.csv`.
+- **Map.** The outlines show 143 of the 144 districts. Mountain View Elementary School District, MT, has no shape in this project's
+  map data.

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Child poverty in school districts on Native land and elsewhere, 2024</title>
+<meta name="description" content="Child poverty rates in 144 U.S. school districts on Native land and in 12,983 other districts, 2024, from Census Bureau estimates.">
+<style>
+/* ==== d4tp_chart.css (pasted from ~/.claude/d4tp-process; do not edit here) ==== */
+/*__D4CSS__*/
+/* ==== this page ==== */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.chartbox { position: relative; }
+svg.chart { display: block; width: 100%; }
+svg.chart text { font-family: var(--d4-font-body); }
+.d4-tooltip .rate { font-weight: 700; }
+.d4-footer { border-top: 1px solid var(--d4-grid); padding-top: 6px; }
+.page-only { display: none; }
+html:not(.embed) .page-only { display: block; }
+.caption { margin: 2px 0 0; font-size: 14px; font-style: italic; color: var(--d4-text-muted); }
+.tblwrap { max-height: 420px; overflow: auto; border: 1px solid var(--d4-grid); }
+html.embed, html.embed body { height: 100%; overflow: hidden; }
+html.embed .wrap { height: 100%; max-width: none; gap: 8px; }
+html.embed .chartbox { flex: 1 1 auto; min-height: 0; }
+html.embed svg.chart { height: 100%; }
+@container (max-width: 599px) { .wrap { padding: 16px; } }
+</style>
+</head>
+<body>
+<div class="wrap d4-viz" id="wrap">
+  <header class="page-only">
+    <p class="d4-kicker">Child poverty on Native land</p>
+    <p class="caption">Share of children ages 5 to 17 in families in poverty, by school district, 2024.</p>
+  </header>
+  <div class="chartbox" id="chartbox">
+    <svg class="chart" id="chart" role="img" tabindex="0" aria-labelledby="chart-desc"></svg>
+    <p id="chart-desc" hidden></p>
+    <div class="d4-tooltip" id="tip" role="status" aria-live="polite"></div>
+  </div>
+  <p class="d4-footer" id="footer">
+    <span>Built by <b>Data 4 The People</b>. Source: U.S. Census Bureau, NCES. Data for 2024.</span>
+    <button class="d4-disclose" id="notes-btn" aria-expanded="false" aria-controls="notes">Notes and disclaimers</button>
+  </p>
+  <div class="d4-notes" id="notes" hidden>
+    <p><strong>How to read it.</strong> Each dot on the left is one school district on Native land. The shape on the right stands for
+    the other __NREST__ districts: the wider it is, the more districts have that poverty rate. Where only a few districts share a
+    rate, they are drawn as dots. The two sides use different width scales.</p>
+    <p><strong>The boxes.</strong> Each box covers the middle half of the districts, and the thick line across it is the median. The thin
+    lines reach the farthest districts within 1.5 times the height of the box. Every district counts the same, whatever its size.</p>
+    <p><strong>Pooled rates.</strong> Counting children instead of districts, __WN__% of children ages 5 to 17 in the Native-land districts
+    are in poverty, compared with __WR__% elsewhere. The figures for elsewhere include Puerto Rico, which is one district; the Census Bureau
+    takes its numbers from a different survey.</p>
+    <p><strong>What counts as Native land.</strong> Federal reservations, off-reservation trust lands, Alaska Native village areas,
+    state-recognized reservations and Hawaiian Home Lands. A district counts when at least 75% of its land is inside them.</p>
+    <p><strong>What is left out.</strong> Oklahoma Tribal Statistical Areas are not included, because they cover whole metro areas such as
+    Tulsa and Oklahoma City. Hawaii is one statewide school district, so it cannot reach 75%.</p>
+    <p><strong>This is about places.</strong> It measures where children live, not their race or tribal enrollment.</p>
+    <p><strong>Sources.</strong> U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE), 2024, for related children ages 5 to 17 in
+    families in poverty. National Center for Education Statistics (NCES), School District Geographic Relationship File, 2025, for the
+    land. SAIPE figures are estimates, and less certain for small districts.</p>
+    <p>With the chart selected, the arrow keys move through the Native-land districts by poverty rate.</p>
+  </div>
+  <div class="page-only">
+    <details><summary>Show the Native-land districts as a table</summary><div class="tblwrap"><table id="table"></table></div></details>
+  </div>
+</div>
+<script>
+const DATA = __DATA__;
+(function () {
+  'use strict';
+  const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+  if (framed) document.documentElement.classList.add('embed');
+  const $ = id => document.getElementById(id), wrap = $('wrap'), box = $('chartbox'), svg = $('chart'), tip = $('tip');
+  const el = (n, a, p) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'), num = v => v.toLocaleString('en-US'), pct = v => v.toFixed(1) + '%';
+  const BLUE = 'var(--d4-s1)', GRAY = '#8a939d', FEW = 4;
+  const native = DATA.native.map(([name, st, pov, pop, share, land]) => ({ name, st, pov, pop, share, land, rate: 100 * pov / pop })).sort((a, b) => a.rate - b.rate);
+  const tail = DATA.tail.map(([name, st, pov, pop]) => ({ name, st, pov, pop, rate: 100 * pov / pop }));
+  const band = DATA.bins.map((n, r) => ({ r, n })).filter(d => d.n > FEW), widest = Math.max(...band.map(d => d.n));
+  let geo = null, at = null;
+
+  function swarm(rows, y, cx, r, half) {              // lowest first; each dot takes the free spot nearest the middle
+    const placed = [];
+    for (const d of rows) {
+      const cy = y(d.rate); let x = cx, best = Infinity;
+      for (let k = 0; k < 400; k++) {
+        const c = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * r * .7; if (Math.abs(c) > half) break;
+        let gap = Infinity; for (let p = placed.length - 1; p >= 0 && placed[p].cy - cy < r * 2.1; p--) gap = Math.min(gap, Math.hypot(placed[p].cx - cx - c, placed[p].cy - cy));
+        if (gap >= r * 2.08) { x = cx + c; best = 0; break; }
+      }
+      placed.push({ d, cx: x, cy });
+    }
+    return placed;
+  }
+  function render() {
+    const W = box.clientWidth, narrow = W < 600, H = framed ? Math.max(260, box.clientHeight) : Math.round(Math.min(680, Math.max(480, W * .7)));
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H); svg.replaceChildren();
+    const m = { l: 42, r: 6, t: narrow ? 74 : 60, b: 10 }, pw = W - m.l - m.r, y = v => m.t + (85 - v) / 85 * (H - m.t - m.b), muted = 'fill:var(--d4-text-muted)';
+    const cx = [m.l + pw * .25, m.l + pw * (narrow ? .73 : .72)], half = Math.min(pw * .2, 130), r = narrow ? 3.2 : 4;
+    const g = el('g', { 'font-size': narrow ? 13 : 14, style: muted }, svg);
+    for (let v = 0; v <= 80; v += 10) {
+      el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), style: `stroke:var(--d4-${v ? 'grid' : 'border-strong'})`, 'shape-rendering': 'crispEdges' }, g);
+      if (v % 20 === 0) el('text', { x: m.l - 8, y: y(v) + 5, 'text-anchor': 'end' }, g).textContent = v + '%';
+    }
+    const head = (x, a, b, color) => { el('text', { x, y: 18, 'text-anchor': 'middle', 'font-size': narrow ? 15 : 17, 'font-weight': 600, style: `fill:${color}` }, svg).textContent = a; el('text', { x, y: 38, 'text-anchor': 'middle', 'font-size': narrow ? 13 : 14, style: muted }, svg).textContent = b; };
+    head(cx[0], 'On Native land', num(DATA.n.count) + ' districts', 'var(--d4-s1-text)'); head(cx[1], narrow ? 'Everywhere else' : 'Everywhere else in the U.S.', num(DATA.r.count) + ' districts', 'var(--d4-text)');
+    if (narrow) [DATA.n, DATA.r].forEach((s, i) => { el('text', { x: cx[i], y: 58, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, style: 'fill:var(--d4-text)' }, svg).textContent = 'Median ' + pct(s.median); });
+    // the other districts: a shape as wide as the number of districts at each rate, then dots
+    const wide = n => n / widest * half, top = band[band.length - 1].r;
+    let d = ''; for (const b of band) d += (d ? 'L' : 'M') + (cx[1] + wide(b.n)).toFixed(1) + ' ' + y(b.r).toFixed(1); for (const b of [...band].reverse()) d += 'L' + (cx[1] - wide(b.n)).toFixed(1) + ' ' + y(b.r).toFixed(1);
+    el('path', { d: d + 'Z', fill: GRAY, 'fill-opacity': .38, stroke: GRAY, 'stroke-width': 1 }, svg);
+    const seen = {}, dots = [];
+    for (const t of tail) { const b = Math.round(t.rate), n = DATA.bins[b], k = seen[b] = (seen[b] ?? -1) + 1; dots.push({ d: t, cx: cx[1] + (k - (n - 1) / 2) * 7, cy: y(t.rate) }); }
+    for (const p of dots) el('circle', { cx: p.cx, cy: p.cy, r: 2.8, fill: GRAY }, svg);
+    const pts = swarm(native, y, cx[0], r, half);
+    for (const p of pts) el('circle', { cx: p.cx, cy: p.cy, r, style: `fill:${BLUE}`, 'fill-opacity': .62 }, svg);
+    const reach = Math.max(...pts.map(p => p.cx - cx[0])) + r;
+    // boxes
+    [DATA.n, DATA.r].forEach((s, i) => {
+      const w = narrow ? 24 : 32, c = cx[i], ink = 'stroke:var(--d4-text)', b = el('g', { fill: 'none', style: ink, 'stroke-width': 1.5 }, svg);
+      el('path', { d: `M${c} ${y(s.lo)}V${y(s.q1)}M${c} ${y(s.q3)}V${y(s.hi)}` }, b); el('rect', { x: c - w, y: y(s.q3), width: 2 * w, height: y(s.q1) - y(s.q3) }, b);
+      el('line', { x1: c - w, x2: c + w, y1: y(s.median), y2: y(s.median), 'stroke-width': 3.5 }, b);
+      if (narrow) return;
+      const tx = c + (i ? half : reach) + 8, lab = [['Median', 400], [pct(s.median), 700]];
+      lab.forEach(([t, wt], k) => el('text', { x: tx, y: y(s.median) - 2 + k * 17, 'font-size': narrow ? 14 : 15, 'font-weight': wt, style: 'fill:var(--d4-text);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round' }, svg).textContent = t);
+    });
+    const ring = el('circle', { r: r + 3, fill: 'none', style: 'stroke:var(--d4-text);display:none', 'stroke-width': 2, 'pointer-events': 'none' }, svg);
+    geo = { W, H, cx, half, y, pts, dots, ring, wide, top, all: pts.concat(dots) }; if (at) show(at.kind, at.i);
+  }
+  function show(kind, i) {
+    at = { kind, i }; let html, X, Y;
+    if (kind === 'bin') {
+      X = geo.cx[1]; Y = geo.y(i); geo.ring.style.display = 'none';
+      html = `<b>${num(DATA.bins[i])} districts</b><div>with a child poverty rate of about ${i}%</div>`;
+    } else {
+      const p = geo.all[i], d = p.d; X = p.cx; Y = p.cy; geo.ring.style.display = ''; geo.ring.setAttribute('cx', X); geo.ring.setAttribute('cy', Y);
+      html = `<b>${esc(d.name)}, ${d.st}</b><div><span class="rate">${pct(d.rate)}</span> of children in poverty</div><div>${num(d.pov)} of ${num(d.pop)} children ages 5 to 17</div>` + (d.land ? `<div class="d4-note">${d.share >= 99.95 ? 'All' : d.share + '%'} of its land is Native land: ${esc(d.land)}</div>` : '');
+    }
+    tip.innerHTML = html; tip.classList.add('on'); const w = tip.offsetWidth, h = tip.offsetHeight; let L = X + 14; if (L + w > geo.W - 2) L = X - w - 14;
+    tip.style.left = Math.max(2, Math.min(L, geo.W - w - 2)) + 'px'; const near = geo.W < 600 ? (Y - h - 16 > 2 ? Y - h - 16 : Y + 16) : Y - h / 2;   // on phones, above or below the dot, not over it
+    tip.style.top = Math.max(2, Math.min(near, geo.H - h - 2)) + 'px';
+  }
+  function hide() { at = null; tip.classList.remove('on'); if (geo) geo.ring.style.display = 'none'; }
+  function point(e) {
+    const b = svg.getBoundingClientRect(), x = e.clientX - b.left, yy = e.clientY - b.top; let best = e.pointerType === 'mouse' ? 12 : 22, i = -1;
+    geo.all.forEach((p, k) => { const g = Math.hypot(p.cx - x, p.cy - yy); if (g < best) { best = g; i = k; } });
+    if (i >= 0) return show('dot', i);
+    const r = Math.round(85 - (yy - geo.y(85)) / (geo.y(0) - geo.y(85)) * 85);
+    if (r >= 0 && r <= geo.top && DATA.bins[r] > FEW && Math.abs(x - geo.cx[1]) <= Math.max(geo.wide(DATA.bins[r]), 14)) show('bin', r); else hide();
+  }
+  svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') point(e); });
+  svg.addEventListener('pointerdown', point);
+  svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+  document.addEventListener('pointerdown', e => { if (!svg.contains(e.target)) hide(); });
+  svg.addEventListener('blur', hide);
+  svg.addEventListener('keydown', e => {
+    const n = native.length, c = at && at.kind === 'dot' && at.i < n ? at.i : null, k = { ArrowUp: c === null ? 0 : c + 1, ArrowRight: c === null ? 0 : c + 1, ArrowDown: c === null ? n - 1 : c - 1, ArrowLeft: c === null ? n - 1 : c - 1, Home: 0, End: n - 1 }[e.key];
+    if (k === undefined) { if (e.key === 'Escape') hide(); return; } e.preventDefault(); show('dot', Math.max(0, Math.min(n - 1, k)));
+  });
+  const hi = native[native.length - 1];
+  $('chart-desc').textContent = `Child poverty rates by school district, 2024. The ${DATA.n.count} districts on Native land have a median rate of ${pct(DATA.n.median)}, and half of them fall between ${pct(DATA.n.q1)} and ${pct(DATA.n.q3)}. ` +
+    `The ${num(DATA.r.count)} other districts have a median of ${pct(DATA.r.median)}, and half fall between ${pct(DATA.r.q1)} and ${pct(DATA.r.q3)}. The highest rate on Native land is ${pct(hi.rate)}, in ${hi.name}, ${hi.st}. Arrow keys move through the districts on Native land.`;
+  if (!framed) $('table').innerHTML = '<thead><tr><th>District</th><th>State</th><th>Child poverty rate</th><th>Children in poverty</th><th>Children ages 5 to 17</th><th>Main Native land area</th></tr></thead><tbody>' + [...native].reverse().map(d => `<tr><td>${esc(d.name)}</td><td>${d.st}</td><td>${pct(d.rate)}</td><td>${num(d.pov)}</td><td>${num(d.pop)}</td><td>${esc(d.land)}</td></tr>`).join('') + '</tbody>';
+  const btn = $('notes-btn'), notes = $('notes');
+  function setNotes(open) { btn.setAttribute('aria-expanded', String(open)); notes.hidden = !open; if (open && framed) { notes.style.setProperty('--d4-notes-bottom', Math.ceil(wrap.getBoundingClientRect().bottom - $('footer').getBoundingClientRect().top + 4) + 'px'); notes.scrollTop = 0; } }
+  btn.addEventListener('click', () => { hide(); setNotes(notes.hidden); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !notes.hidden) { setNotes(false); btn.focus(); } });
+  render(); let raf = 0; new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); }).observe(framed ? box : wrap);
+})();
+</script>
+</body>
+</html>
