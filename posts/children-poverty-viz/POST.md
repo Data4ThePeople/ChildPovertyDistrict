@@ -37,12 +37,14 @@ keep_schema: true
 
 # Child Poverty by School District: An Interactive Map, 2005 to 2024
 
-<iframe src="https://data4thepeople.github.io/ChildPovertyDistrict/?v=20260930b#embed=1" width="100%" height="780" loading="lazy" style="border:0" title="Child poverty by school district: interactive map, 2005 to 2024"></iframe>
+#### Child poverty by school district, 2005 to 2024
+
+<iframe src="https://data4thepeople.github.io/ChildPovertyDistrict/map.html" width="100%" height="800" style="border:0" loading="lazy"></iframe>
 
 ::: spacer 40px
 
 ::: blurb
-**[Open the full visualization](https://data4thepeople.github.io/ChildPovertyDistrict/)** **for a larger map, dark mode, and a link you can share to any district.**
+**[Open the full visualization](https://data4thepeople.github.io/ChildPovertyDistrict/map.html)** **for a larger map and a link you can share to any district.**
 :::
 
 ::: spacer 20px
@@ -89,7 +91,7 @@ This map uses the federal government's official poverty line. A child counts as 
 
 **6. Zoom and move around.** Use the + and − buttons, scroll with a mouse or trackpad, or pinch on a phone. Drag to move the map. Reset brings everything back to the start.
 
-**7. Compare two periods.** In the change view, pick a From period and a To period. Each period is three years pooled together (see "How to read it" below). Blue districts had a lower rate in the later period. Red districts had a higher rate.
+**7. Compare two periods.** In the change view, pick a From period and a To period. Each period is three years pooled together (see "How to read it" below). Blue districts had a lower rate in the later period. Orange districts had a higher rate.
 
 **8. Read the rankings.** The Rankings panel lists the 25 highest and lowest rates for the year you picked, or the 25 largest drops and increases in the change view, nationally or for the state you picked. Click a name to zoom to it.
 
@@ -233,7 +235,7 @@ Each district's history runs back from 2024 and stops at the first year that fai
 
 ### Step 5: Draw the map
 
-The colors use the same seven fixed steps as the first version: under 5%, then every 5 points up to 30% or more. They do not rescale to what is on screen, so a 60% district and a 6% district never share a color. Darker means more children in poverty, in both light and dark mode. Districts with fewer than 100 children are gray, as before.
+The colors use the same seven fixed steps as the first version: under 5%, then every 5 points up to 30% or more. They do not rescale to what is on screen, so a 60% district and a 6% district never share a color. Darker means a higher share of children in poverty. Districts with fewer than 100 children are gray, as before.
 
 The shapes come from the Census Bureau's 2025 cartographic files. Vermont's supervisory unions come from its administrative district layer, trimmed to the same shoreline. We simplified every shape so the map loads in a browser, and removed the tiny slivers that simplifying leaves behind. The projection is Albers USA, which moves Alaska and Hawaii into the lower left.
 
@@ -389,4 +391,4 @@ Once a year, after the Census Bureau releases the next year of estimates each wi
 
 ### Can I embed the map?
 
-Yes. It is free to use and embed. Add #embed=1 to the end of the full visualization's address for the 780-pixel version shown on this page.
+Yes. It is free to use and embed. Put the full visualization's address in a frame 800 pixels high to get the version shown on this page.
