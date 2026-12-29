@@ -105,10 +105,13 @@ def map_cover(s):
     d4.save(fig, out); plt.close(fig); print("wrote", out)
 
 
-def swarm_cover():
+def swarm_cover(share=False):
+    """The cover, or with share=True the wider 1200x630 picture that link previews use."""
+    H = c15.H
+    c15.H = 882 if share else H
     a, b = c16.load(); n, r = c16.stats(a), c16.stats(b)
     fig, axes = c15.cover_figure("INTERACTIVE CHART", ["Child poverty", "on Native land"], ["Median rate by school", "district, 2024"])
-    x, y, w, h = 780, 230, 770, 720
+    x, y, w, h = (780, 160, 770, 640) if share else (780, 230, 770, 720)
     ax = axes(x, y, w, h); ax.set_xlim(0, w); ax.set_ylim(0, 62); ax.set_xticks([]); ax.grid(True, axis="y"); ax.set_yticks([0, 20, 40, 60], ["0%", "20%", "40%", "60%"]); ax.tick_params(labelsize=px(26), pad=5)
     cx, half, rad, k = (190, 560), 165, 7.2, h / 62
     placed = []
@@ -129,11 +132,15 @@ def swarm_cover():
     ax.text(cx[0] + 92, n["median"], f"{n['median']:.1f}%", fontsize=px(36), fontweight="bold", color=d4.ACCENT, va="center", zorder=8)
     ax.text(cx[1] + 54, r["median"], f"{r['median']:.1f}%", fontsize=px(34), fontweight="bold", color=d4.TEXT, va="center", zorder=8)
     for c, t, col in ((cx[0], "On Native land", d4.ACCENT), (cx[1], "Everywhere else", d4.TEXT)):
-        fig.text((x + c) / c15.W, 1 - 170 / c15.H, t, fontsize=px(32), fontweight="semibold", color=col, ha="center", va="top")
-    out = POSTS / "child-poverty-native-land/images/v2/child-poverty-native-land-hero-1680x1080.png"
-    d4.save(fig, out); plt.close(fig); print("wrote", out)
+        fig.text((x + c) / c15.W, 1 - (y - 60) / c15.H, t, fontsize=px(32), fontweight="semibold", color=col, ha="center", va="top")
+    out = POSTS / f"child-poverty-native-land/images/v2/child-poverty-native-land-{'share-1200x630' if share else 'hero-1680x1080'}.png"
+    d4.save(fig, out); plt.close(fig); c15.H = H
+    if share:
+        from PIL import Image
+        Image.open(out).convert("RGB").resize((1200, 630), Image.LANCZOS).save(out)
+    print("wrote", out)
 
 
 if __name__ == "__main__":
     s = shapes()
-    the_map(s); map_cover(s); swarm_cover()
+    the_map(s); map_cover(s); swarm_cover(); swarm_cover(share=True)
