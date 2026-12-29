@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School districts with the highest and lowest child poverty rates, 2024</title>
+<meta name="description" content="The 25 school districts with the highest and the lowest child poverty rates in 2024, for the United States and for each state, from Census Bureau estimates.">
+<style>
+/* ==== d4tp_chart.css (pasted from src/native_land/d4tp_chart.css; do not edit here) ==== */
+/*__D4CSS__*/
+/* ==== this page ==== */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.scope { margin: 0; font-size: 14px; color: var(--d4-text-muted); }
+.d4-viz table { font-size: 15px; table-layout: fixed; }
+.d4-viz th, .d4-viz td { height: 34px; padding: 3px 8px; line-height: 1.3; }
+.d4-viz th { position: static; font-size: 13px; font-weight: 600; color: var(--d4-text-muted); vertical-align: bottom; }
+.d4-viz .rank { width: 34px; padding-left: 0; text-align: right; color: var(--d4-text-muted); font-weight: 400; }
+tr[hidden] { display: none; }
+.d4-viz .name { text-align: left; white-space: normal; font-weight: 600; }
+.d4-viz .name span { font-weight: 400; color: var(--d4-text-muted); }
+.d4-viz tbody .name { font-size: inherit; color: inherit; vertical-align: middle; }
+.d4-viz .rate { width: 170px; }
+.d4-viz td.rate { font-weight: 600; }
+.bar { display: flex; align-items: center; gap: 8px; }
+.bar i { flex: 0 0 auto; height: 12px; background: var(--d4-s1); }
+.d4-viz .n { width: 108px; }
+.d4-viz th.n:last-child { width: 122px; }
+.d4-viz .sub, .short { display: none; }
+@media (hover: hover) { .d4-viz tbody tr:hover > * { background: var(--d4-accent-subtle); } }
+.pager { display: none; align-items: center; gap: 16px; font-size: 14px; color: var(--d4-text-muted); }
+.d4-viz .d4-button:disabled { color: var(--d4-border-strong); cursor: default; text-decoration: none; }
+.d4-footer { border-top: 1px solid var(--d4-grid); padding-top: 6px; }
+.page-only { display: none; }
+html:not(.embed) .page-only { display: block; }
+.caption { margin: 2px 0 0; font-size: 14px; font-style: italic; color: var(--d4-text-muted); }
+html.embed, html.embed body { height: 100%; overflow: hidden; }
+html.embed .wrap { height: 100%; max-width: none; gap: 8px; }
+html.embed .tablebox { flex: 1 1 auto; min-height: 0; }
+html.embed .pager.on { display: flex; }
+@container (max-width: 599px) {
+  .wrap { padding: 16px; }
+  .d4-viz .n { display: none; }
+  .d4-viz .sub { display: block; font-size: 13px; font-weight: 400; color: var(--d4-text-muted); }
+  .d4-viz .rate { width: 66px; padding-left: 0; }
+  .long { display: none; } .short { display: inline; }
+  .d4-viz table { font-size: 14px; } .d4-viz th, .d4-viz td { line-height: 1.25; }
+  .bar { justify-content: flex-end; } .bar i { display: none; }
+  .d4-viz .rank { width: 26px; } .d4-viz .name { padding-left: 4px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap d4-viz" id="wrap">
+  <header class="page-only">
+    <p class="d4-kicker">Highest and lowest child poverty by school district</p>
+    <p class="caption">Percent of children ages 5 to 17 in families in poverty, 2024. Districts with at least 500 children.</p>
+  </header>
+  <div class="d4-controls">
+    <div class="d4-seg" role="radiogroup" aria-label="Order">
+      <label><input type="radio" name="order" value="highest" checked>Highest poverty</label><label><input type="radio" name="order" value="lowest">Lowest poverty</label>
+    </div>
+    <select class="d4-menu" id="state" aria-label="State"></select>
+  </div>
+  <p class="scope" id="scope" aria-live="polite"></p>
+  <div class="tablebox" id="tablebox">
+    <table aria-describedby="scope">
+      <thead><tr><th class="rank" scope="col"><span aria-label="Rank">#</span></th><th class="name" scope="col">School district</th><th class="rate" scope="col"><span class="long">Child poverty rate</span><span class="short">Rate</span></th><th class="n" scope="col">In poverty</th><th class="n" scope="col">Children 5 to 17</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="pager" id="pager">
+    <button class="d4-button" id="prev" type="button">Previous</button><span id="where" aria-live="polite"></span><button class="d4-button" id="next" type="button">Next</button>
+  </div>
+  <p class="d4-footer" id="footer">
+    <span>Built by <b>Data 4 The People</b>. Source: U.S. Census Bureau. Data for 2024.</span>
+    <button class="d4-disclose" id="notes-btn" aria-expanded="false" aria-controls="notes">Notes and disclaimers</button>
+  </p>
+  <div class="d4-notes" id="notes" hidden>
+    <p><strong>What it shows.</strong> The rate is the number of related children ages 5 to 17 in families in poverty, divided by all
+    children ages 5 to 17 in the district. Both numbers are Census Bureau estimates for 2024.</p>
+    <p><strong>Which districts are ranked.</strong> Only districts with at least 500 children ages 5 to 17: __N500__ of __NALL__. In a very
+    small district, a few children can move the rate a lot. The list shows up to 25 districts for the country or for one state.</p>
+    <p><strong>These are estimates, not a head count.</strong> The Census Bureau does not publish a margin of error for each district. Its own
+    checks show larger errors in smaller districts. Two districts with close rates may not really differ, and an exact rank should not
+    be read as certain.</p>
+    <p><strong>Two kinds of districts.</strong> Some places have separate elementary and high school districts. Each is ranked on the
+    children in its own grades. In Vermont, the Census Bureau reports supervisory unions and districts.</p>
+    <p><strong>Places.</strong> The 50 states and the District of Columbia. Hawaii and the District of Columbia are one district each.</p>
+    <p><strong>Source.</strong> U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE), school districts, 2024, released
+    January 27, 2026.</p>
+  </div>
+</div>
+<script>
+const DATA = __DATA__;
+(function () {
+  'use strict';
+  const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+  if (framed) document.documentElement.classList.add('embed');
+  const $ = id => document.getElementById(id), wrap = $('wrap'), box = $('tablebox');
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'), num = v => v.toLocaleString('en-US'), TOP = 25;
+  const all = [];
+  for (const [st, s] of Object.entries(DATA)) for (const [name, pov, kids] of s.d) all.push({ st, name, pov, kids, rate: 100 * pov / kids });
+  const count = Object.values(DATA).reduce((a, s) => a + s.n, 0), q = new URLSearchParams(location.search);
+  const state = { st: DATA[(q.get('state') || '').toUpperCase()] ? q.get('state').toUpperCase() : '', order: q.get('order') === 'lowest' ? 'lowest' : 'highest', page: 0 };
+
+  function list() {
+    const s = state.order === 'highest' ? -1 : 1;
+    return all.filter(d => !state.st || d.st === state.st).sort((a, b) => s * (a.rate - b.rate) || b.kids - a.kids).slice(0, TOP);
+  }
+  function row(d, i) {
+    return `<tr><td class="rank">${i + 1}</td><th class="name" scope="row">${esc(d.name)}${state.st ? '' : ` <span>${d.st}</span>`}<span class="sub">${num(d.pov)} of ${num(d.kids)} children</span></th>` +
+      `<td class="rate"><div class="bar"><span>${d.rate.toFixed(1)}%</span><i style="width:${(d.rate / 70 * 95).toFixed(1)}px"></i></div></td><td class="n">${num(d.pov)}</td><td class="n">${num(d.kids)}</td></tr>`;
+  }
+  function render() {
+    const rows = list(), n = state.st ? DATA[state.st].n : count, place = state.st ? DATA[state.st].name : 'United States';
+    $('scope').textContent = `${place}: ` + (rows.length < n ? `${state.order} ${rows.length} of ${num(n)} districts` : n === 1 ? '1 district' : `all ${n} districts`) + ' with at least 500 children';
+    $('rows').innerHTML = rows.map((d, i) => row(d, i)).join('');
+    let starts = [0];
+    if (framed) {                                   // as many rows a page as fit: long names take two lines
+      const tr = [...$('rows').children].map(r => r.getBoundingClientRect()), split = room => {
+        const s = [0]; tr.forEach((r, i) => { if (r.bottom - tr[s[s.length - 1]].top > room) s.push(i); }); return s;
+      };
+      $('pager').classList.remove('on'); starts = split(box.getBoundingClientRect().bottom - tr[0].top);
+      if (starts.length > 1) { $('pager').classList.add('on'); starts = split(box.getBoundingClientRect().bottom - tr[0].top); }
+    }
+    const pages = starts.length; state.page = Math.max(0, Math.min(state.page, pages - 1));
+    const from = starts[state.page], to = starts[state.page + 1] || rows.length;
+    [...$('rows').children].forEach((r, i) => { r.hidden = i < from || i >= to; });
+    $('prev').disabled = state.page === 0; $('next').disabled = state.page >= pages - 1;
+    $('where').textContent = `${from + 1} to ${to} of ${rows.length}`;
+  }
+  function change() {
+    state.page = 0; render();
+    if (!framed) history.replaceState(null, '', location.pathname + (state.st || state.order === 'lowest' ? `?order=${state.order}${state.st ? '&state=' + state.st : ''}` : ''));
+  }
+  const menu = $('state');
+  menu.innerHTML = '<option value="">All states</option>' + Object.entries(DATA).sort((a, b) => a[1].name.localeCompare(b[1].name)).map(([k, s]) => `<option value="${k}">${s.name}</option>`).join('');
+  menu.value = state.st;
+  menu.addEventListener('change', () => { state.st = menu.value; change(); });
+  document.querySelectorAll('input[name=order]').forEach(i => { i.checked = i.value === state.order; i.addEventListener('change', () => { state.order = i.value; change(); }); });
+  $('prev').addEventListener('click', () => { state.page--; render(); });
+  $('next').addEventListener('click', () => { state.page++; render(); });
+  const btn = $('notes-btn'), notes = $('notes');
+  function setNotes(open) { btn.setAttribute('aria-expanded', String(open)); notes.hidden = !open; if (open && framed) { notes.style.setProperty('--d4-notes-bottom', Math.ceil(wrap.getBoundingClientRect().bottom - $('footer').getBoundingClientRect().top + 4) + 'px'); notes.scrollTop = 0; } }
+  btn.addEventListener('click', () => setNotes(notes.hidden));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !notes.hidden) { setNotes(false); btn.focus(); } });
+  render(); let last = wrap.clientWidth; new ResizeObserver(() => { if (wrap.clientWidth !== last) { last = wrap.clientWidth; render(); } }).observe(wrap);
+})();
+</script>
+</body>
+</html>

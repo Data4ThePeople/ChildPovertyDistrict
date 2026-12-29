@@ -432,3 +432,14 @@ Built by `scripts/16_native_land.py`. Pictures for the two posts are drawn by `s
   `data/processed/native_land_districts.csv`.
 - **Map.** The outlines show 143 of the 144 districts. Mountain View Elementary School District, MT, has no shape in this project's
   map data.
+
+## Map in the new site design (`dist/map.html`)
+
+Built by `scripts/19_map_v2.py` from the same `data/processed/map_data.json` as `dist/index.html`. The script stops if any value
+differs between the two pages, or if a 2024 value differs from the Census Bureau's file.
+
+## Rankings table (`dist/rankings.html`)
+
+Built by `scripts/18_rankings.py` from SAIPE 2024 (`ussd24.txt`). It ranks the 9,387 districts with at least 500 children ages 5 to
+17, and shows the 25 highest and 25 lowest for the country and for each state. SAIPE rates are estimates, so small differences in
+rank should not be read as real.

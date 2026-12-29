@@ -5,6 +5,8 @@ An interactive map of the share of school-age children (ages 5 to 17) in familie
 ## Live links
 
 - Interactive map: https://data4thepeople.github.io/ChildPovertyDistrict/
+- Map in the new site design (used in the posts): https://data4thepeople.github.io/ChildPovertyDistrict/map.html
+- Highest and lowest districts, 2024: https://data4thepeople.github.io/ChildPovertyDistrict/rankings.html
 - Map and method post: https://www.data4thepeople.com/p/children-poverty-viz/
 - Follow-up post, six takeaways: https://www.data4thepeople.com/p/six-takeaways-child-poverty/
 - Native land chart: https://data4thepeople.github.io/ChildPovertyDistrict/native-land.html
@@ -15,7 +17,9 @@ An interactive map of the share of school-age children (ages 5 to 17) in familie
 
 - `scripts/`: the numbered build pipeline (`01` to `09`), plus helpers (`common.py`, `common_geo.py`, `albers.py`, `check_zips.py`) and the chart and image scripts for the posts (`12` to `14`).
 - `src/`: the map's source, `core.js` and `template.html`.
-- `dist/index.html`: the built map, one self-contained page. GitHub Pages serves this folder.
+- `dist/index.html`: the first design of the map, one self-contained page. GitHub Pages serves this folder.
+- `dist/map.html`: the same data in the new site design. `scripts/19_map_v2.py` builds it from `src/map_v2.html`.
+- `dist/rankings.html`: the 25 districts with the highest and lowest rates, for the country and each state, 2024. `scripts/18_rankings.py` builds it from `src/rankings.html`.
 - `dist/native-land.html`: a chart of child poverty in the 144 school districts on Native land and in all other districts, 2024. `scripts/16_native_land.py` builds it from `src/native_land/`, and `scripts/17_native_land_pictures.py` draws the pictures for its two posts.
 - `data/processed/`: the cleaned outputs, including every district's yearly series (`district_series.csv`, `saipe_all_years.csv`), the boundary crosswalk (`crosswalk.csv`), the map data (`map_data.json`) and the numbers behind the takeaway charts (`takeaways_*.csv`). Raw downloads go to `data/raw/`, which is not committed.
 - `posts/`: the text and images for the two posts.
@@ -74,6 +78,13 @@ Native land chart:
 
 ```sh
 python scripts/16_native_land.py      # build dist/native-land.html; stops if a published number does not match
+```
+
+New map and rankings table:
+
+```sh
+python scripts/19_map_v2.py          # build dist/map.html; stops if a value differs from dist/index.html or the 2024 Census file
+python scripts/18_rankings.py        # build dist/rankings.html; stops if a published number does not match
 ```
 
 Pushing a change to `dist/` on `main` republishes the map through `.github/workflows/pages.yml`.

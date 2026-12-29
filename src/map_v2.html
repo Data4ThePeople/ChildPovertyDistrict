@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Child poverty rate by school district, 2005 to 2024</title>
+<meta name="description" content="Interactive map of the share of children ages 5 to 17 in poverty in every U.S. school district, 2005 to 2024, with change over time, from Census Bureau estimates.">
+<style>
+/* ==== d4tp_chart.css (pasted from src/native_land/d4tp_chart.css; do not edit here) ==== */
+/*__D4CSS__*/
+/* ==== this page ==== */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: #fff; }
+.wrap {
+  --r0:#dbe8f5; --r1:#b7d1ea; --r2:#8cb6dd; --r3:#5b96cc; --r4:#2b76bb; --r5:#0b5396; --r6:#052c52;
+  --c0:#0b5cab; --c1:#5b96cc; --c2:#b7d1ea; --c3:#e9ebee; --c4:#f8cda5; --c5:#ea8b3f; --c6:#d55e00;
+  --small:#b4bac1; --nohist:#ffffff; --hatch:#aeb5bc;
+  max-width: 1200px; height: 860px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 8px;
+}
+.page-only { display: none; }
+html:not(.embed) .page-only { display: block; }
+.caption { margin: 2px 0 0; font-size: 14px; font-style: italic; color: var(--d4-text-muted); }
+html.embed, html.embed body { height: 100%; overflow: hidden; }
+html.embed .d4-viz { height: 100%; }
+html.embed .wrap { height: 100%; max-width: none; padding: 0; }
+.d4-viz .d4-controls { gap: 8px 14px; }
+.grp { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.grp input[type=range] { width: 150px; min-width: 0; height: 32px; margin: 0; accent-color: var(--d4-accent); cursor: pointer; }
+.grp output { font-weight: 600; min-width: 38px; }
+.combo { position: relative; }
+.combo input { width: 190px; min-height: 32px; padding: 0 8px; border: 1px solid var(--d4-border-strong); border-radius: var(--d4-radius); background: #fff; color: inherit; font: inherit; }
+.hits { position: absolute; z-index: 9; right: 0; top: calc(100% + 2px); width: 320px; margin: 0; padding: 4px 0; list-style: none; background: #fff; border: 1px solid var(--d4-border-strong); font-size: 14px; }
+.hits li { padding: 6px 10px; cursor: pointer; line-height: 1.3; }
+.hits li[aria-selected=true], .hits li:hover { background: var(--d4-accent-subtle); }
+.hits small { color: var(--d4-text-muted); font-size: 13px; }
+.scope { margin: 0; font-size: 14px; line-height: 1.4; color: var(--d4-text-muted); }
+.main { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: minmax(0, 1fr); gap: 20px; }
+.left { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.mapbox { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; touch-action: none; }
+.mapbox canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
+.mapbox canvas.drag { cursor: grabbing; }
+.mapbox canvas:focus-visible { outline-offset: -2px; }
+.loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--d4-text-muted); }
+.zoom { position: absolute; right: 2px; top: 2px; display: flex; flex-direction: column; gap: 4px; }
+.zoom button { width: 32px; height: 32px; padding: 0; border: 1px solid var(--d4-border-strong); border-radius: var(--d4-radius); background: #fff; color: var(--d4-text); font: 600 18px/1 var(--d4-font-body); cursor: pointer; }
+.key { font-size: 13px; line-height: 1.35; color: var(--d4-text-muted); }
+.key b { font-weight: 600; color: var(--d4-text); }
+.strip { display: flex; height: 12px; margin-top: 4px; } .strip i { flex: 1; }
+.ticks { position: relative; height: 19px; } .ticks span { position: absolute; top: 1px; transform: translateX(-50%); }
+.extra { display: flex; flex-wrap: wrap; gap: 0 16px; } .extra i { display: inline-block; width: 16px; height: 10px; margin-right: 6px; border: 1px solid var(--d4-grid); }
+.side { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.card { min-height: 0; font-size: 14px; line-height: 1.4; }
+.card h2 { margin: 0; font-size: 16px; line-height: 1.3; font-weight: 600; }
+.card .meta, .card .notes { color: var(--d4-text-muted); font-size: 13px; }
+.card .num { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin: 4px 0; }
+.card .big { font-size: 24px; line-height: 1.3; font-weight: 600; color: var(--d4-s1-text); }
+.card .big.up { color: var(--d4-s7-text); }
+.card .big.flat { color: var(--d4-text); }
+.card svg { display: block; width: 100%; } .card svg text { font: 13px var(--d4-font-body); fill: var(--d4-text-muted); }
+.card .notes { margin: 4px 0 0; } .card .top { display: flex; justify-content: space-between; gap: 8px; }
+#close { display: none; }
+.rank { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.rank > *, .side > .d4-seg { flex-shrink: 0; }
+.rank .rows { flex: 1 1 0; }
+.rows { min-height: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--d4-grid); overflow: hidden; }
+.rows button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 2px; border: 0; border-bottom: 1px solid var(--d4-grid); background: none; color: inherit; font: inherit; font-size: 14px; line-height: 1.3; text-align: left; cursor: pointer; }
+.rows button:focus-visible { outline-offset: -2px; }
+.rows button[aria-current=true] { background: var(--d4-accent-subtle); }
+.rows .r { flex: 0 0 20px; color: var(--d4-text-muted); text-align: right; } .rows .t { flex: 1 1 auto; min-width: 0; font-weight: 600; } .rows .t small { display: block; font-size: 13px; font-weight: 400; color: var(--d4-text-muted); } .rows .v { flex: 0 0 auto; font-weight: 600; }
+@media (hover: hover) { .rows button:hover { background: var(--d4-accent-subtle); } }
+.pager { display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--d4-text-muted); }
+.d4-viz .d4-button:disabled { color: var(--d4-border-strong); cursor: default; text-decoration: none; }
+.d4-footer { border-top: 1px solid var(--d4-grid); padding-top: 4px; align-items: center; }
+.narrow .main { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.narrow.map .main { grid-template-rows: minmax(0, 1fr) auto; }
+.narrow.map .rank, .narrow.ranks .left, .narrow.ranks .card, .narrow.map:not(.open) .side, .narrow.open .extra, .wrap:not(.narrow).map .rank, .wrap:not(.narrow).ranks .card { display: none; }
+.narrow #close { display: inline-block; flex: 0 0 auto; }
+.narrow .d4-controls { gap: 8px 10px; }
+.narrow .grp.year { flex: 1 1 100%; } .narrow .grp.year input { flex: 1 1 60px; }
+.narrow .grp.find { flex: 1 1 100%; } .narrow .combo { flex: 1 1 auto; min-width: 0; } .narrow .combo input { width: 100%; } .narrow #state { width: 118px; }
+.narrow .grp.find { position: relative; } .narrow .combo { position: static; } .narrow .hits { left: 0; right: 0; width: auto; }
+.narrow .scope { font-size: 13px; min-height: 55px; } .narrow.open .scope { display: none; }
+.narrow .d4-seg label { padding: 0 10px; }
+.narrow #spanCtl select { flex: 1 1 0; min-width: 0; width: 0; }
+.narrow .card { border-top: 1px solid var(--d4-grid); padding-top: 6px; }
+@container (max-width: 599px) { html:not(.embed) .wrap { padding: 16px; } }
+@media (pointer: coarse) { .zoom button { width: 44px; height: 44px; } .combo input, .grp input[type=range] { min-height: 44px; } .hits li { padding: 11px 10px; } }
+</style>
+</head>
+<body>
+<div class="d4-viz"><div class="wrap ranks" id="wrap">
+  <header class="page-only">
+    <p class="d4-kicker">Child poverty by school district</p>
+    <p class="caption">Percent of children ages 5 to 17 in families in poverty, 2005 to 2024.</p>
+  </header>
+  <div class="d4-controls" id="controls">
+    <div class="d4-seg" role="radiogroup" aria-label="View">
+      <label><input type="radio" name="view" value="year" checked>One year</label><label><input type="radio" name="view" value="change">Change</label>
+    </div>
+    <div class="grp year" id="yearCtl"><label for="year">Year</label><input type="range" id="year" min="0" step="1"><output id="yearOut" for="year"></output><button class="d4-button" id="play" type="button">Play</button><button class="d4-button" id="speed" type="button" aria-label="Play speed 1 times">1x</button></div>
+    <div class="grp year" id="spanCtl" hidden><label for="from">From</label><select class="d4-menu" id="from"></select><label for="to">to</label><select class="d4-menu" id="to"></select></div>
+    <div class="grp find"><select class="d4-menu" id="state" aria-label="State"><option value="">All states</option></select>
+      <span class="combo"><input type="search" id="q" placeholder="Find a district" aria-label="Find a district" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list"><ul class="hits" id="hits" role="listbox" aria-label="Districts" hidden></ul></span>
+      <button class="d4-button" id="reset" type="button">Reset</button></div>
+  </div>
+  <p class="scope" id="scope">Loading the map</p>
+  <div class="main">
+    <div class="left">
+      <div class="mapbox" id="mapbox">
+        <canvas id="map" tabindex="0" role="img" aria-labelledby="desc"></canvas>
+        <p id="desc" hidden></p>
+        <div class="loading" id="loading">Loading the map</div>
+        <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button></div>
+        <div class="d4-tooltip" id="tip" role="status"></div>
+      </div>
+      <div class="key" id="key"></div>
+    </div>
+    <div class="side" id="side">
+      <div class="d4-seg" id="tabs" role="radiogroup" aria-label="Panel">
+        <label><input type="radio" name="tab" value="map"><span id="tabName">District</span></label><label><input type="radio" name="tab" value="ranks" checked>Rankings</label>
+      </div>
+      <div class="card" id="card" aria-live="polite"></div>
+      <div class="rank" id="rank">
+        <div class="d4-seg" role="radiogroup" aria-label="Order"><label><input type="radio" name="order" value="0" checked><span id="ord0"></span></label><label><input type="radio" name="order" value="1"><span id="ord1"></span></label></div>
+        <p class="scope" id="rankScope" style="min-height:0"></p>
+        <ol class="rows" id="rows"></ol>
+        <div class="pager" id="pager"><button class="d4-button" id="prev" type="button">Previous</button><span id="where"></span><button class="d4-button" id="next" type="button">Next</button></div>
+      </div>
+    </div>
+  </div>
+  <p class="d4-footer" id="footer">
+    <span>Built by <b>Data 4 The People</b>. Source: U.S. Census Bureau. Data through <span id="through"></span>.</span>
+    <button class="d4-disclose" id="notes-btn" aria-expanded="false" aria-controls="notes">Notes and disclaimers</button>
+  </p>
+  <div class="d4-notes" id="notes" hidden>
+    <p><strong>What it shows.</strong> The number of related children ages 5 to 17 in families below the official poverty line, divided by all
+    children ages 5 to 17 in the district. The official measure counts income before taxes. It leaves out SNAP, housing aid and tax credits.</p>
+    <p><strong>These are estimates, not a head count.</strong> The Census Bureau does not publish a margin of error for each district. Its own
+    checks show larger errors in smaller districts. Small differences between districts, and exact ranks, should not be read as real.</p>
+    <p><strong>Gray districts.</strong> A district with fewer than 100 children is not shaded, because a few children can move its rate a lot.
+    Rankings include districts with at least 500 children.</p>
+    <p><strong>Hatched districts.</strong> The district had different boundaries in that year, so there is no figure to compare. A district that
+    came from a merger adds up its former districts.</p>
+    <p><strong>Change view.</strong> Each period pools three years: children in poverty over the three years, divided by all children over the three
+    years. This is our calculation. A change of less than 2 percentage points is shown in light gray.</p>
+    <p><strong>High school districts.</strong> Where one district runs the elementary schools and another runs the high school, the map colors the
+    elementary district. Select it to see the high school district.</p>
+    <p><strong>Vermont.</strong> The estimates are for supervisory unions, which are groups of local districts.</p>
+    <p><strong>Keyboard.</strong> With the map selected, the arrow keys move from district to district, plus and minus zoom, and Escape clears.</p>
+    <p><strong>Sources.</strong> U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE), school districts, 2005 to 2024. Boundaries are
+    from the 2025 TIGER/Line and cartographic files. Alaska and Hawaii are not drawn to scale.</p>
+  </div>
+</div></div>
+<script>
+/*__DATA__*/
+(async function () {
+  'use strict';
+  const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+  if (framed) document.documentElement.classList.add('embed');
+  const $ = id => document.getElementById(id), wrap = $('wrap'), cv = $('map'), ctx = cv.getContext('2d'), tip = $('tip');
+  const FLOOR = 100, RANK_FLOOR = 500, TOP = 25, RATE = [5, 10, 15, 20, 25, 30], CHG = [-10, -5, -2, 2, 5, 10];
+  const LAYER = { u: 'Unified district', e: 'Elementary district', s: 'Secondary district', v: 'Supervisory union' };
+  const DATA = JSON.parse(await new Response(new Blob([Uint8Array.from(atob(DATA_B64), c => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+  const YEARS = DATA.years, NY = YEARS.length, D = DATA.d, byId = new Map(D.map(d => [d.id, d]));
+  for (const d of D) d.first = d.k.findIndex(v => v !== null);
+  const num = v => v.toLocaleString('en-US'), pct = v => v.toFixed(1) + '%', signed = v => (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(1), pts = v => signed(v) + ' points';
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), ab = d => DATA.states[d.s][0];
+
+  // ---------- shapes ----------
+  const grow = (b, x, y) => { if (x < b[0]) b[0] = x; if (x > b[2]) b[2] = x; if (y < b[1]) b[1] = y; if (y > b[3]) b[3] = y; }, empty = () => [Infinity, Infinity, -Infinity, -Infinity];
+  function path(polys, bb) {
+    const p = new Path2D();
+    for (const rings of polys) for (const a of rings) {
+      let x = 0, y = 0;
+      for (let i = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; i ? p.lineTo(x, y) : p.moveTo(x, y); if (bb) grow(bb, x, y); }
+      p.closePath();
+    }
+    return p;
+  }
+  const US = empty(), stateBB = {}, fills = [];
+  for (const d of D) {
+    const g = DATA.geo[d.id]; if (!g) continue;
+    d.bb = empty(); d.path = path(g, d.bb); if (d.l === 's') continue;                  // high school districts overlap elementary ones
+    fills.push(d); const b = stateBB[d.s] || (stateBB[d.s] = empty()); for (const t of [US, b]) { grow(t, d.bb[0], d.bb[1]); grow(t, d.bb[2], d.bb[3]); }
+  }
+  const borders = DATA.borders.map(b => path(b, null));
+  const GX = 80, GY = 50, cw = (US[2] - US[0]) / GX, ch = (US[3] - US[1]) / GY, cells = Array.from({ length: GX * GY }, () => []), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  for (const d of fills) for (let y = Math.floor((d.bb[1] - US[1]) / ch); y <= Math.min(GY - 1, Math.floor((d.bb[3] - US[1]) / ch)); y++) for (let x = Math.floor((d.bb[0] - US[0]) / cw); x <= Math.min(GX - 1, Math.floor((d.bb[2] - US[0]) / cw)); x++) cells[y * GX + x].push(d);
+  const hitCtx = document.createElement('canvas').getContext('2d');
+  function hit(gx, gy) {
+    const x = Math.floor((gx - US[0]) / cw), y = Math.floor((gy - US[1]) / ch); if (x < 0 || y < 0 || x >= GX || y >= GY) return null;
+    return cells[y * GX + x].find(d => gx >= d.bb[0] && gx <= d.bb[2] && gy >= d.bb[1] && gy <= d.bb[3] && hitCtx.isPointInPath(d.path, gx, gy, 'evenodd')) || null;
+  }
+
+  // ---------- state, from the address: ?year=2024&state=OH&district=3904380&view=change&from=2005-2007&to=2022-2024 ----------
+  const WIN = []; for (let i = 2; i < NY; i++) if (YEARS[i] - YEARS[i - 2] === 2) WIN.push({ label: `${YEARS[i - 2]}-${YEARS[i]}`, idx: [i - 2, i - 1, i] });
+  const q = new URLSearchParams(location.search), win = (k, or) => { const i = WIN.findIndex(w => w.label === q.get(k)); return i < 0 ? or : i; };
+  const START = { yi: YEARS.indexOf(+q.get('year')) < 0 ? NY - 1 : YEARS.indexOf(+q.get('year')), from: win('from', Math.max(0, WIN.findIndex(w => w.label === '2005-2007'))), to: win('to', WIN.length - 1) };
+  const code = (q.get('state') || '').toUpperCase();
+  const S = { mode: q.get('view') === 'change' ? 'change' : 'year', yi: START.yi, from: START.from, to: START.to, st: Object.keys(DATA.states).find(f => DATA.states[f][0] === code || (code && f === code)) || '', sel: null, hover: null, order: 0, page: 0, ranks: true };
+  const pooled = (d, w) => { let k = 0, p = 0; for (const i of w.idx) { if (d.k[i] === null) return null; k += d.k[i]; p += d.p[i]; } return k > 0 ? { k, p, rate: 100 * p / k, avg: k / 3 } : null; };
+  const bin = (v, b) => { let i = 0; while (i < b.length && v >= b[i]) i++; return i; };
+  function value(d) {
+    if (S.mode === 'year') { const k = d.k[S.yi], p = d.p[S.yi]; return k === null ? { c: 'none' } : k < FLOOR ? { c: 'small', k, p } : { v: 100 * p / k, c: bin(100 * p / k, RATE), k, p }; }
+    const a = pooled(d, WIN[S.from]), b = pooled(d, WIN[S.to]);
+    return !a || !b ? { c: 'none' } : a.avg < FLOOR || b.avg < FLOOR ? { c: 'small', a, b } : { v: b.rate - a.rate, c: bin(b.rate - a.rate, CHG), a, b };
+  }
+  let vals = new Map(); const shaded = v => typeof v.c === 'number', shown = v => S.mode === 'year' ? pct(v.v) : pts(v.v);
+
+  // ---------- drawing: the fills go into a bitmap once; hover and selection are drawn over a copy ----------
+  const css = getComputedStyle(wrap), col = n => css.getPropertyValue(n).trim(), RAMP = [0, 1, 2, 3, 4, 5, 6].map(i => col('--r' + i)), DIV = [0, 1, 2, 3, 4, 5, 6].map(i => col('--c' + i)), SMALL = col('--small');
+  const base = document.createElement('canvas'), bctx = base.getContext('2d'), hatch = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 8; const x = c.getContext('2d'); x.fillStyle = col('--nohist'); x.fillRect(0, 0, 8, 8); x.strokeStyle = col('--hatch'); x.lineWidth = 1.2;
+    x.beginPath(); for (const [a, b, e, f] of [[-2, 10, 10, -2], [-2, 2, 2, -2], [6, 10, 10, 6]]) { x.moveTo(a, b); x.lineTo(e, f); } x.stroke(); return bctx.createPattern(c, 'repeat');
+  })();
+  let W = 0, H = 0, dpr = 1, homeK = 1, view = { k: 1, x: 0, y: 0 }, drawn = null, dirty = true, frame = 0, timer = 0, atHome = true, onSel = false, narrow = false;
+  const colour = v => v.c === 'none' ? hatch : v.c === 'small' ? SMALL : (S.mode === 'year' ? RAMP : DIV)[v.c];
+  function fit(b, pad) { const w = b[2] - b[0], h = b[3] - b[1], k = Math.min(homeK * 300, W * (1 - 2 * pad) / w, H * (1 - 2 * pad) / h); view = { k, x: (W - w * k) / 2 - b[0] * k, y: (H - h * k) / 2 - b[1] * k }; }
+  function home() { fit(US, .02); homeK = view.k; if (S.st) fit(stateBB[S.st], .05); atHome = true; onSel = false; }
+  function toDistrict(d) { const p = Math.max(d.bb[2] - d.bb[0], d.bb[3] - d.bb[1]) * 1.5; fit([d.bb[0] - p, d.bb[1] - p, d.bb[2] + p, d.bb[3] + p], .05); atHome = false; onSel = true; }
+  function centre(d) { view.x = W / 2 - (d.bb[0] + d.bb[2]) / 2 * view.k; view.y = H / 2 - (d.bb[1] + d.bb[3]) / 2 * view.k; }
+  const paint = () => { if (W) { cancelAnimationFrame(frame); frame = requestAnimationFrame(render); } }, redraw = () => { dirty = true; paint(); };
+  const moving = () => { atHome = false; onSel = false; if (!drawn) dirty = true; paint(); clearTimeout(timer); timer = setTimeout(redraw, 160); };
+  function render() {
+    if (dirty) { fillBase(); dirty = false; }
+    const r = view.k / drawn.k; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.setTransform(r, 0, 0, r, dpr * (view.x - drawn.x * r), dpr * (view.y - drawn.y * r)); ctx.drawImage(base, 0, 0);
+    ctx.setTransform(dpr * view.k, 0, 0, dpr * view.k, dpr * view.x, dpr * view.y); ctx.lineJoin = 'round';
+    const line = (d, w, c) => { if (d && d.path) { ctx.strokeStyle = c; ctx.lineWidth = w / view.k; ctx.stroke(d.path); } }, f = S.hover || S.sel;
+    if (f && f.hs) line(byId.get(f.hs), 2, '#555d67');
+    if (S.sel) { line(S.sel, 5, '#fff'); line(S.sel, 2.4, '#15181c'); } if (S.hover && S.hover !== S.sel) { line(S.hover, 3.6, '#fff'); line(S.hover, 1.6, '#15181c'); }
+  }
+  function fillBase() {
+    const c = bctx; base.width = cv.width; base.height = cv.height; c.fillStyle = '#fff'; c.fillRect(0, 0, base.width, base.height); c.setTransform(dpr * view.k, 0, 0, dpr * view.k, dpr * view.x, dpr * view.y);
+    const x0 = -view.x / view.k, y0 = -view.y / view.k, x1 = x0 + W / view.k, y1 = y0 + H / view.k; c.lineJoin = 'round'; c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = .6 / view.k;
+    for (const d of fills) {
+      if (d.bb[2] < x0 || d.bb[0] > x1 || d.bb[3] < y0 || d.bb[1] > y1) continue;
+      c.globalAlpha = S.st && d.s !== S.st ? .25 : 1; c.fillStyle = colour(vals.get(d.id)); c.fill(d.path, 'evenodd'); if (view.k * DATA.grid > 30) c.stroke(d.path);
+    }
+    c.globalAlpha = 1; c.strokeStyle = '#555d67'; c.lineWidth = .8 / view.k; for (const b of borders) c.stroke(b); drawn = { ...view };
+  }
+  function size() {
+    const r = $('mapbox').getBoundingClientRect(); if (r.width < 2 || r.height < 2) return;
+    if (r.width === W && r.height === H) return;
+    const mid = W ? [(W / 2 - view.x) / view.k, (H / 2 - view.y) / view.k] : null, first = !W; dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    if (first || atHome) home(); else { const v = view; fit(US, .02); homeK = view.k; view = v; if (onSel && S.sel) toDistrict(S.sel); else { view.x = W / 2 - mid[0] * view.k; view.y = H / 2 - mid[1] * view.k; } }
+    redraw();
+  }
+
+  // ---------- words ----------
+  function words(d, v) {
+    if (v.c === 'none') return S.mode === 'year' ? `No comparable figure for ${YEARS[S.yi]}. The boundaries were different then.` : 'No comparable figures for both periods. The boundaries changed in between.';
+    const t = S.mode === 'year' ? `${num(v.p)} of ${num(v.k)} children ages 5 to 17 in poverty` : `${pct(v.a.rate)} in ${WIN[S.from].label}, ${pct(v.b.rate)} in ${WIN[S.to].label}`;
+    return v.c === 'small' ? `${t}. Too few children to shade.` : t;
+  }
+  function chart(d, w, h) {
+    const at = []; for (let i = 0; i < NY; i++) if (d.k[i]) at.push([i, 100 * d.p[i] / d.k[i]]); if (!at.length) return '';
+    const top = Math.max(10, Math.ceil(Math.max(...at.map(a => a[1])) / 10) * 10), l = 38, x = i => l + i / (NY - 1) * (w - l - 20), y = v => 8 + (1 - v / top) * (h - 30); let p = '', last = -9;
+    for (const [i, v] of at) { p += `${i - last > 1 ? 'M' : 'L'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`; last = i; }
+    const now = S.mode === 'year' ? [S.yi] : [...WIN[S.from].idx, ...WIN[S.to].idx];
+    return `<svg viewBox="0 0 ${w} ${h}" height="${h}" role="img" aria-label="Child poverty rate by year: ${pct(at[0][1])} in ${YEARS[at[0][0]]}, ${pct(at[at.length - 1][1])} in ${YEARS[at[at.length - 1][0]]}">` + [0, top / 2, top].map(v => `<line x1="${l}" x2="${w - 12}" y1="${y(v)}" y2="${y(v)}" stroke="#dde1e5"/><text x="${l - 6}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`).join('') +
+      [0, 5, 10, NY - 1].map(i => `<text x="${x(i)}" y="${h - 3}" text-anchor="middle">${YEARS[i]}</text>`).join('') + `<path d="${p}" fill="none" stroke="#0b5cab" stroke-width="2"/>` + at.map(([i, v]) => `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${now.includes(i) ? 4.5 : 2}" fill="#0b5cab"/>`).join('') + '</svg>';
+  }
+  function card() {
+    const d = S.sel, el = $('card'); if (!d) { el.innerHTML = '<p class="scope">Point at or tap a district, or search for one, to see its numbers and its history.</p>'; return; }
+    const v = vals.get(d.id), n = []; if (d.first > 0) n.push(`Comparable history starts in ${YEARS[d.first]}, when the boundaries changed.`); if (d.m) n.push(`Figures through ${d.m} add up the former districts that merged.`);
+    const h = byId.get(d.hs); if (h) { const hv = vals.get(h.id); n.push(`High school grades: ${h.n}${shaded(hv) ? ` (${shown(hv)})` : ''}, outlined in gray.`); }
+    el.innerHTML = `<div class="top"><h2>${esc(d.n)}</h2><button class="d4-button" id="close" type="button">Close</button></div><div class="meta">${DATA.states[d.s][1]}. ${LAYER[d.l]}.</div>` +
+      `<div class="num">${shaded(v) ? `<span class="big${S.mode === 'change' ? v.c > 3 ? ' up' : v.c === 3 ? ' flat' : '' : ''}">${shown(v)}</span>` : ''}<span>${words(d, v)}</span></div>` + chart(d, Math.max(240, el.clientWidth || 280), narrow ? 92 : 170) + (n.length ? `<p class="notes">${esc(n.join(' '))}</p>` : '');
+    $('close').onclick = () => { select(null); cv.focus(); };
+  }
+  function key() {
+    const yr = S.mode === 'year', b = yr ? RATE.map(v => v + '%') : CHG.map(v => (v > 0 ? '+' : '\u2212') + Math.abs(v));
+    $('key').innerHTML = `<b>${yr ? `Child poverty rate, ${YEARS[S.yi]}` : 'Change in the rate, in percentage points'}</b><div class="strip">${(yr ? RAMP : DIV).map(c => `<i style="background:${c}"></i>`).join('')}</div><div class="ticks">${b.map((t, i) => `<span style="left:${(i + 1) / 7 * 100}%">${t}</span>`).join('')}</div>` +
+      `<div class="extra"><span><i style="background:${SMALL}"></i>Fewer than ${FLOOR} children</span><span><i style="background:repeating-linear-gradient(135deg,#fff 0 3px,#aeb5bc 3px 4.5px)"></i>No comparable figure</span></div>`;
+  }
+  function headline() {
+    const rows = D.filter(d => !S.st || d.s === S.st), place = S.st ? DATA.states[S.st][1] : 'United States'; let t;
+    if (S.mode === 'year') {
+      let k = 0, p = 0, n = 0; for (const d of rows) if (d.k[S.yi] !== null) { k += d.k[S.yi]; p += d.p[S.yi]; n++; }
+      t = `${place}, ${YEARS[S.yi]}: ` + (k ? `${pct(100 * p / k)} of children ages 5 to 17 in poverty, ${num(p)} of ${num(k)}` + (rows.length === 1 ? '.' : n === rows.length ? `, in all ${num(n)} districts.` : `, in the ${num(n)} of ${num(rows.length)} districts with a comparable figure.`) : 'no comparable figures.');
+    } else {
+      const v = rows.map(d => vals.get(d.id)).filter(shaded);
+      t = `${place}, ${WIN[S.from].label} to ${WIN[S.to].label}: the pooled rate fell 2 points or more in ${num(v.filter(a => a.v <= -2).length)} of ${num(v.length)} districts and rose 2 points or more in ${num(v.filter(a => a.v >= 2).length)}.`;
+    }
+    $('scope').textContent = t; $('desc').textContent = 'Map of U.S. school districts. ' + t + ' Arrow keys move from district to district.';
+  }
+
+  // ---------- rankings ----------
+  function ranking() {
+    const yr = S.mode === 'year', rows = []; for (const d of D) { if (S.st && d.s !== S.st || !d.path) continue; const v = vals.get(d.id); if (shaded(v) && (yr ? v.k >= RANK_FLOOR : v.a.avg >= RANK_FLOOR && v.b.avg >= RANK_FLOOR)) rows.push([d, v]); }
+    const s = yr === (S.order === 0) ? -1 : 1; rows.sort((a, b) => s * (a[1].v - b[1].v) || a[0].n.localeCompare(b[0].n)); return { n: rows.length, rows: rows.slice(0, TOP) };
+  }
+  function ranks() {
+    const yr = S.mode === 'year', { n, rows } = ranking(), box = $('rows'); $('ord0').textContent = yr ? 'Highest' : 'Largest drops'; $('ord1').textContent = yr ? 'Lowest' : 'Largest increases';
+    $('rankScope').textContent = `${S.st ? DATA.states[S.st][1] : 'All states'}, ${yr ? YEARS[S.yi] : WIN[S.from].label + ' to ' + WIN[S.to].label}: ${rows.length} of ${num(n)} district${n === 1 ? '' : 's'} with at least ${RANK_FLOOR} children`;
+    box.innerHTML = rows.map(([d, v], i) => `<li><button type="button" data-id="${d.id}" aria-current="${S.sel === d}"><span class="r">${i + 1}</span><span class="t">${esc(d.n)}${S.st ? '' : ', ' + ab(d)}<small>${yr ? `${num(v.p)} of ${num(v.k)} children` : `${pct(v.a.rate)} to ${pct(v.b.rate)}`}</small></span><span class="v">${yr ? pct(v.v) : signed(v.v)}</span></button></li>`).join('');
+    $('pager').style.visibility = 'visible'; const li = [...box.children], room = box.clientHeight - 1, starts = [0]; if (!li.length || room < 30) return;
+    const r = li.map(e => e.getBoundingClientRect()); r.forEach((b, i) => { if (b.bottom - r[starts[starts.length - 1]].top > room) starts.push(i); });
+    S.page = clamp(S.page, 0, starts.length - 1); const a = starts[S.page], z = starts[S.page + 1] || li.length; li.forEach((e, i) => { e.hidden = i < a || i >= z; });
+    $('prev').disabled = S.page === 0; $('next').disabled = S.page >= starts.length - 1; $('where').textContent = `${a + 1} to ${z} of ${li.length}`; $('pager').style.visibility = starts.length > 1 ? 'visible' : 'hidden';
+    box.querySelectorAll('button').forEach(b => { b.onclick = () => select(byId.get(b.dataset.id), true); });
+  }
+
+  // ---------- changes ----------
+  function layout() {
+    const was = narrow; narrow = wrap.clientWidth < 700; if (narrow !== was || !layout.done) { if (narrow) { $('controls').insertBefore($('tabs'), $('yearCtl')); if (!layout.done || !S.sel) S.ranks = false; } else { $('side').prepend($('tabs')); if (!S.sel) S.ranks = true; } layout.done = true; }
+    wrap.classList.toggle('narrow', narrow); wrap.classList.toggle('ranks', S.ranks); wrap.classList.toggle('map', !S.ranks); wrap.classList.toggle('open', !!S.sel && !S.ranks); $('tabName').textContent = narrow ? 'Map' : 'District';
+    document.querySelectorAll('input[name=tab]').forEach(i => { i.checked = (i.value === 'ranks') === S.ranks; });
+  }
+  function update() {
+    vals = new Map(D.map(d => [d.id, value(d)])); const yr = S.mode === 'year'; $('yearCtl').hidden = !yr; $('spanCtl').hidden = yr; $('year').value = S.yi; $('yearOut').textContent = YEARS[S.yi]; $('year').setAttribute('aria-valuetext', YEARS[S.yi]);
+    $('from').value = S.from; $('to').value = S.to; $('state').value = S.st; document.querySelectorAll('input[name=view]').forEach(i => { i.checked = i.value === S.mode; });
+    headline(); key(); show();
+  }
+  function show() { layout(); card(); ranks(); size(); hide(); redraw(); share(); }
+  function share() {
+    if (framed || !show.ready) return; const u = new URLSearchParams(); if (S.mode === 'change') { u.set('view', 'change'); u.set('from', WIN[S.from].label); u.set('to', WIN[S.to].label); } else if (S.yi !== NY - 1 || q.get('year')) u.set('year', YEARS[S.yi]);
+    if (S.st) u.set('state', DATA.states[S.st][0]); if (S.sel) u.set('district', S.sel.id); const t = u.toString(); history.replaceState(null, '', location.pathname + (t ? '?' + t : ''));
+  }
+  function select(d, zoom) {
+    const back = !d && onSel; S.sel = d; if (d) S.ranks = false; if (d && d.path && zoom) { atHome = false; onSel = true; } show();
+    if (d && d.path) { if (zoom) toDistrict(d); else if (narrow) { atHome = false; centre(d); } redraw(); } else if (back || (narrow && !d)) { home(); redraw(); }
+  }
+  document.querySelectorAll('input[name=tab]').forEach(i => i.addEventListener('change', () => { S.ranks = i.value === 'ranks'; show(); }));
+  document.querySelectorAll('input[name=order]').forEach(i => i.addEventListener('change', () => { S.order = +i.value; S.page = 0; ranks(); }));
+  $('prev').onclick = () => { S.page--; ranks(); }; $('next').onclick = () => { S.page++; ranks(); };
+  let play = 0, speed = 1; const stop = () => { clearInterval(play); play = 0; $('play').textContent = 'Play'; };
+  const run = () => { clearInterval(play); play = setInterval(() => { if (S.yi >= NY - 1) return stop(); S.yi++; S.page = 0; update(); if (S.yi >= NY - 1) stop(); }, 900 / speed); };
+  $('play').onclick = () => { if (play) return stop(); if (S.yi === NY - 1) S.yi = 0; $('play').textContent = 'Pause'; update(); run(); };
+  $('speed').onclick = () => { speed = speed % 3 + 1; $('speed').textContent = speed + 'x'; $('speed').setAttribute('aria-label', `Play speed ${speed} times`); if (play) run(); };
+  document.querySelectorAll('input[name=view]').forEach(i => i.addEventListener('change', () => { stop(); S.mode = i.value; S.order = 0; S.page = 0; document.querySelector('input[name=order][value="0"]').checked = true; update(); }));
+  $('year').max = NY - 1; $('year').addEventListener('input', () => { stop(); S.yi = +$('year').value; S.page = 0; update(); });
+  WIN.forEach((w, i) => { $('from').add(new Option(w.label, i)); $('to').add(new Option(w.label, i)); });
+  for (const k of ['from', 'to']) $(k).addEventListener('change', () => { S[k] = +$(k).value; S.page = 0; update(); });
+  Object.entries(DATA.states).sort((a, b) => a[1][1].localeCompare(b[1][1])).forEach(([f, [, n]]) => $('state').add(new Option(n, f)));
+  $('state').addEventListener('change', () => { S.st = $('state').value; S.page = 0; if (S.sel && S.st && S.sel.s !== S.st) S.sel = null; home(); update(); });
+  $('reset').onclick = () => { stop(); Object.assign(S, { mode: 'year', yi: START.yi, from: START.from, to: START.to, st: '', sel: null, hover: null, order: 0, page: 0, ranks: !narrow }); $('q').value = ''; document.querySelector('input[name=order][value="0"]').checked = true; update(); home(); redraw(); };
+
+  // ---------- search ----------
+  const box = $('q'), list = $('hits'), index = D.map(d => [d, `${d.n} ${ab(d)} ${DATA.states[d.s][1]}`.toLowerCase()]); let found = [], at = -1;
+  function drop() { list.innerHTML = found.map((d, i) => `<li role="option" id="h${i}" aria-selected="${i === at}">${esc(d.n)} <small>${ab(d)}</small></li>`).join(''); list.hidden = !found.length; box.setAttribute('aria-expanded', String(!!found.length)); at < 0 ? box.removeAttribute('aria-activedescendant') : box.setAttribute('aria-activedescendant', 'h' + at); [...list.children].forEach((li, i) => { li.onpointerdown = e => { e.preventDefault(); pick(found[i]); }; }); }
+  function pick(d) { box.value = d.n; found = []; drop(); if (S.st && d.s !== S.st) { S.st = ''; update(); } select(d, true); }
+  box.addEventListener('input', () => { const t = box.value.trim().toLowerCase(); at = -1; const m = t.length < 2 ? [] : index.filter(([d, s]) => s.includes(t) && (!S.st || d.s === S.st)); found = m.sort((a, b) => b[1].startsWith(t) - a[1].startsWith(t)).slice(0, 7).map(x => x[0]); drop(); });
+  box.addEventListener('keydown', e => { if (e.key === 'Escape') { found = []; drop(); } if (!found.length) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { at = clamp(at + (e.key === 'ArrowDown' ? 1 : -1), 0, found.length - 1); drop(); e.preventDefault(); } else if (e.key === 'Enter') { pick(found[Math.max(0, at)]); e.preventDefault(); } });
+  box.addEventListener('blur', () => { found = []; drop(); });
+
+  // ---------- map: mouse, touch, keys ----------
+  const local = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, under = ([x, y]) => hit((x - view.x) / view.k, (y - view.y) / view.k);
+  function hide() { tip.classList.remove('on'); if (S.hover) { S.hover = null; paint(); } }
+  function point([x, y]) {
+    const d = under([x, y]); if (!d) return hide(); if (d !== S.hover) { S.hover = d; paint(); const v = vals.get(d.id); tip.innerHTML = `<b>${esc(d.n)}, ${ab(d)}</b>${shaded(v) ? `<div><strong>${shown(v)}</strong></div>` : ''}<div>${words(d, v)}</div>`; tip.classList.add('on'); }
+    const w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = Math.max(2, x + 14 + w > W - 2 ? x - w - 14 : x + 14) + 'px'; tip.style.top = clamp(y + 14 + h > H - 2 ? y - h - 14 : y + 14, 2, Math.max(2, H - h - 2)) + 'px';
+  }
+  function zoom(f, x, y) { const k = clamp(view.k * f, homeK * .8, homeK * 400), gx = (x - view.x) / view.k, gy = (y - view.y) / view.k; view = { k, x: x - gx * k, y: y - gy * k }; hide(); moving(); }
+  cv.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0015), ...local(e)); }, { passive: false }); $('zin').onclick = () => zoom(1.6, W / 2, H / 2); $('zout').onclick = () => zoom(1 / 1.6, W / 2, H / 2);
+  const down = new Map(); let drag = null, pinch = null, moved = false; const two = () => { const [a, b] = [...down.values()]; return [Math.hypot(a[0] - b[0], a[1] - b[1]), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
+  cv.addEventListener('pointerdown', e => { try { cv.setPointerCapture(e.pointerId); } catch (x) { } down.set(e.pointerId, local(e)); if (down.size === 1) { moved = false; drag = { p: local(e), x: view.x, y: view.y }; } else if (down.size === 2) { pinch = two()[0]; drag = null; moved = true; } });
+  cv.addEventListener('pointermove', e => {
+    const p = local(e); if (down.has(e.pointerId)) down.set(e.pointerId, p);
+    if (pinch && down.size === 2) { const [d, x, y] = two(); zoom(d / pinch, x, y); pinch = d; return; }
+    if (drag) { const dx = p[0] - drag.p[0], dy = p[1] - drag.p[1]; if (Math.abs(dx) + Math.abs(dy) > 4) moved = true; if (moved) { cv.classList.add('drag'); hide(); view.x = drag.x + dx; view.y = drag.y + dy; moving(); } return; }
+    if (e.pointerType === 'mouse') point(p);
+  });
+  const up = e => { if (!down.delete(e.pointerId)) return; if (down.size < 2) pinch = null; if (!down.size) { cv.classList.remove('drag'); if (drag && !moved && e.type === 'pointerup') select(under(local(e)), false); drag = null; } };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', () => { if (!drag) hide(); });
+  cv.addEventListener('keydown', e => {
+    if (e.key === '+' || e.key === '=') return zoom(1.6, W / 2, H / 2); if (e.key === '-') return zoom(1 / 1.6, W / 2, H / 2); if (e.key === 'Escape') return select(null);
+    const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!dir) return; e.preventDefault();
+    const mid = d => [(d.bb[0] + d.bb[2]) / 2, (d.bb[1] + d.bb[3]) / 2], from = S.sel && S.sel.bb ? mid(S.sel) : [(W / 2 - view.x) / view.k, (H / 2 - view.y) / view.k]; let best = null, least = Infinity;
+    for (const d of fills) { if (d === S.sel || S.st && d.s !== S.st) continue; const m = mid(d), dx = m[0] - from[0], dy = m[1] - from[1], a = dx * dir[0] + dy * dir[1], c = Math.abs(dx * dir[1]) + Math.abs(dy * dir[0]); if (S.sel && (a <= 0 || c > a)) continue; const g = Math.hypot(dx, dy); if (g < least) { least = g; best = d; } }
+    if (best) { select(best, false); const m = mid(best), x = m[0] * view.k + view.x, y = m[1] * view.k + view.y; if (x < 20 || y < 20 || x > W - 20 || y > H - 20) { atHome = false; centre(best); redraw(); } }
+  });
+
+  // ---------- notes, start ----------
+  const btn = $('notes-btn'), notes = $('notes');
+  function setNotes(open) { btn.setAttribute('aria-expanded', String(open)); notes.hidden = !open; if (open && framed) { notes.style.setProperty('--d4-notes-bottom', Math.ceil(window.innerHeight - $('footer').getBoundingClientRect().top + 4) + 'px'); notes.scrollTop = 0; } }
+  btn.addEventListener('click', () => { hide(); setNotes(notes.hidden); }); document.addEventListener('keydown', e => { if (e.key === 'Escape' && !notes.hidden) { setNotes(false); btn.focus(); } });
+  $('through').textContent = YEARS[NY - 1]; $('loading').remove(); update(); const d0 = byId.get(q.get('district') || q.get('d')); if (d0) select(d0, true); show.ready = true;
+  let wide = wrap.clientWidth, tall = wrap.clientHeight; new ResizeObserver(() => { if (wrap.clientWidth !== wide || wrap.clientHeight !== tall) { wide = wrap.clientWidth; tall = wrap.clientHeight; show(); } else size(); }).observe(wrap); new ResizeObserver(size).observe($('mapbox'));
+  wrap.dataset.ready = '1';
+  if (location.hash === '#test') window.mapTest = { S, D, DATA, YEARS, WIN, value, select, update, ranking, byId, view: () => ({ W, H, ...view }) };
+})().catch(e => { document.getElementById('scope').textContent = 'The map could not load. Please try a newer browser.'; throw e; });
+</script>
+</body>
+</html>
