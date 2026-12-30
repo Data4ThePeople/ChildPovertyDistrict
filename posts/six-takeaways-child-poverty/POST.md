@@ -23,6 +23,8 @@ On Wednesday we rebuilt our [map of child poverty by school district](https://ww
 
 ## 1. Next-door districts can be worlds apart
 
+::: spacer 5px
+
 The national rate is one number: 14.4% of children ages 5 to 17 lived in families in poverty in 2024. Inside a single county, the rate can run from a few percent to more than half. The chart below shows the 10 counties with the widest gap between their highest- and lowest-poverty school districts, plus Montgomery County, OH.
 
 #### Same county, worlds apart
@@ -37,6 +39,8 @@ Eight of the 10 counties are in Michigan, Ohio, Indiana and Illinois. In most of
 
 ## 2. Far fewer children live in high-poverty districts than a decade ago
 
+::: spacer 5px
+
 We counted the children who live in a school district where 30% or more of children are in poverty. That share more than doubled between 2005 and 2012, then fell to 4.3% in 2024, matching 2020 as the lowest in the 20 years on the map.
 
 #### Fewer children live in high-poverty districts
@@ -49,6 +53,8 @@ The number of districts with 500 or more children and a rate of 30% or more went
 ::: spacer
 
 ## 3. Big cities improved; child poverty rose in many suburban districts
+
+::: spacer 5px
 
 The chart below compares the 25 school districts with the most children, using three-year pooled rates for 2005 to 2007 and 2022 to 2024 so a single noisy year does not drive the result.
 
@@ -63,6 +69,8 @@ The big-city districts are still among the higher-poverty districts on the list.
 
 ## 4. Where it rose most: the industrial Midwest
 
+::: spacer 5px
+
 Among districts with 5,000 or more children, nine of the 15 largest increases were in Ohio, Michigan and the St. Louis area.
 
 #### Where child poverty rose most
@@ -75,6 +83,8 @@ Detroit Public Schools Community District, with about 116,000 children, had the 
 ::: spacer
 
 ## 5. The Mississippi Delta: high child poverty, every year
+
+::: spacer 5px
 
 The Mississippi Delta is the flat, fertile land between the Mississippi and Yazoo rivers in northwest Mississippi. We used the 10 counties the [Mississippi Encyclopedia](https://mississippiencyclopedia.org/entries/delta/) calls the core of the Delta: Bolivar, Coahoma, Humphreys, Issaquena, Leflore, Quitman, Sharkey, Sunflower, Tunica and Washington. Thirteen school districts there have comparable figures for every year from 2005 to 2024.
 
@@ -98,6 +108,8 @@ Since 1990, the Delta's labor force fell 38.8% while Mississippi's grew 10.3% an
 
 ## 6. Many more children live just above the line
 
+::: spacer 5px
+
 The map counts children below the official poverty line, $31,812 a year in 2024 for two parents and two children. We wrote about how that line was set, and why it has fallen behind, in [Frozen in 1963](https://www.data4thepeople.com/p/frozen-in-1963/). The Census Bureau's broader measure, the Supplemental Poverty Measure (SPM), counts tax credits and food aid as income, subtracts taxes, work and child care costs and medical bills, and sets its line by local housing costs.
 
 The chart below compares the two for all U.S. children. Each bar is the share of children whose family income (for the SPM, income plus benefits minus key costs) falls in a band measured against their own poverty line. Left of the dashed line are children below the line: under 50% of it is deep poverty, and 50% to 99% is the rest. Right of the dashed line are children above it, starting with families at 100% to 149% and 150% to 199% of the line. Orange bars are the official measure, the one the map uses. Blue bars are the SPM. Each color adds up to about 100%.
@@ -114,6 +126,8 @@ In our view, that means the map likely shows the best-case picture: it counts on
 ::: spacer
 
 ## See it for your district
+
+::: spacer 5px
 
 <iframe src="https://data4thepeople.github.io/ChildPovertyDistrict/?v=20260930b#embed=1" width="100%" height="780" loading="lazy" style="border:0" title="Child poverty by school district: interactive map, 2005 to 2024"></iframe>
 
@@ -132,6 +146,8 @@ In our view, that means the map likely shows the best-case picture: it counts on
 ::: spacer
 
 ## Common questions
+
+::: spacer 5px
 
 ### Which school district has the highest child poverty rate?
 
